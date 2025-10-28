@@ -1,0 +1,10 @@
+postgres:
+  host: "localhost"
+  db: "drivehealth_demo"
+  user: "app_loader"
+  password: "CHANGE_ME"
+  port: 5432
+
+security:
+  # simple demo key/salt for hashing (DO NOT use in prod)
+  salt: "demo_salt_v1"

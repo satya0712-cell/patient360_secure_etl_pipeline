@@ -1,0 +1,26 @@
+datasets:
+  - name: staging.stg_patients
+    owner: data_platform@drivehealth.demo
+    tags: [PHI, sensitive]
+    description: Masked patient records (surrogate patient_key; direct identifiers removed).
+    fields:
+      - name: patient_key
+        description: Stable hashed surrogate for patient identity (non-reversible in this demo).
+      - name: gender
+        description: Reported gender.
+      - name: created_at
+        description: First time patient was seen in the system.
+  - name: analytics.visit_fact
+    owner: data_analytics@drivehealth.demo
+    tags: [analytics]
+    description: Visit-level facts enriched with diagnoses, vitals.
+    fields:
+      - name: visit_at
+        description: Timestamp of the visit.
+      - name: icd10
+        description: Diagnosis code.
+slo:
+  data_freshness_minutes: 60
+  row_count_variance_pct: 10
+retention:
+  policy: "Keep 5 years in analytics, archive older to cold storage"

@@ -1,0 +1,15 @@
+-- Minimal audit/event log is created in sql/schema.sql.
+-- Here we could add triggers to log DML on key tables.
+
+-- Example trigger to log inserts into staging.stg_appointments (pseudo if perms allow)
+-- CREATE OR REPLACE FUNCTION audit.log_insert() RETURNS trigger AS $$
+-- BEGIN
+--   INSERT INTO audit.event_log(actor, action, object, row_count)
+--   VALUES (current_user, 'insert', TG_TABLE_NAME, 1);
+--   RETURN NEW;
+-- END;
+-- $$ LANGUAGE plpgsql;
+--
+-- CREATE TRIGGER trg_log_appointments
+-- AFTER INSERT ON staging.stg_appointments
+-- FOR EACH ROW EXECUTE FUNCTION audit.log_insert();
